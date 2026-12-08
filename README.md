@@ -95,8 +95,11 @@ the `CIRCUITPY` USB Drive.
 #### Install the code
 
 Once all of the above steps are performed successfully, copy the file
-`code.py` under `Software/Main` to the `CIRCUITPY` USB Drive. Once the
-write is complete, the code should start running.
+`code.py` under `Software/Main` to the top level of the `CIRCUITPY`
+USB Drive. Once the write is complete, the code should start
+running. The file `code.py` is now saved to the Feather RP2350 board
+and will start running whenever the board is plugged into the USB-C
+port to power the board.
 
 ## Usage
 
