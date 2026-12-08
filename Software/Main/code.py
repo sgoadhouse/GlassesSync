@@ -38,6 +38,7 @@ pio_code = Program(
         out x, 1
         mov pins, x
         out x, 15
+        nop [21]
     busy_wait:
         jmp x--, busy_wait [24]
         """
@@ -50,7 +51,7 @@ OUT_LO = 0x0000
 
 # The other 15 bits are a delay duration.
 # Max 8191 100ms units
-HUNDO_MS = 40
+HUNDO_MS = 398
 
 # 
 # Pattern will starts with 11 100 ms pulses that are spaced 5s apart
@@ -69,7 +70,7 @@ LED_SEQ = (LED_PULSE_5S * 11) + TRIPLE_BURST + MIN_FILL
 
 sm = StateMachine(
     pio_code.assembled,
-    frequency=10_000,
+    frequency=100_000,
     first_out_pin=board.D12,
     pull_threshold=16,
     auto_pull=True,
@@ -85,7 +86,7 @@ sm = StateMachine(
 # machine as the LED and D12 are not adjacent I/O.
 smLed = StateMachine(
     pio_code.assembled,
-    frequency=10_000,
+    frequency=100_000,
     first_out_pin=board.LED,
     pull_threshold=16,
     auto_pull=True,
